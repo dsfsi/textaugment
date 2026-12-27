@@ -109,8 +109,10 @@ class EDA:
         """Insert word"""
         synonyms = list()
         counter = 0
+        random_word_list = list([word for word in new_words if word not in self.stopwords])
+        if len(random_word_list) == 0:  # Only stopwords, there is no word to find a synonym for
+            return new_words
         while len(synonyms) < 1:
-            random_word_list = list([word for word in new_words if word not in self.stopwords])
             random_word = random_word_list[random.randint(0, len(random_word_list) - 1)]
             synonyms = self._get_synonyms(random_word)
             counter += 1
